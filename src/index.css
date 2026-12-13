@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --bg: #121316;
+    --ink: #F3F4F6;
+    --accent: #FF5533;
+    --accent-hover: #FF6B4D;
+    --surface: #1A1C23;
+    --surface-elevated: #21242D;
+    --surface-border: rgba(255, 255, 255, 0.08);
+    --muted: #9CA3AF;
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--ink);
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+    word-spacing: 0.08em;
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  select option {
+    background-color: #1A1C23;
+    color: #F3F4F6;
+  }
+}
+
+/* Variation 1 Typography Label Helper */
+.biz-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Dark Surface Cards */
+.biz-card {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.biz-card-interactive:hover {
+  border-color: rgba(255, 85, 51, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 85, 51, 0.14);
+}
+
+/* Dark Frosted Glassmorphism Surfaces */
+.biz-glass-header {
+  background: rgba(18, 19, 22, 0.82);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.biz-glass-popover {
+  background: rgba(26, 28, 35, 0.94);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.65), 0 4px 16px rgba(255, 85, 51, 0.08);
+}
+
+.biz-glass-dark {
+  background: linear-gradient(155deg, rgba(30, 33, 42, 0.85) 0%, rgba(20, 22, 28, 0.9) 100%);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.biz-glass-banner {
+  background: linear-gradient(135deg, rgba(26, 28, 35, 0.96) 0%, rgba(22, 24, 32, 0.92) 60%, rgba(34, 25, 24, 0.88) 100%);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+.biz-glass-subtle {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Primary Coral-Orange CTA */
+.biz-btn-primary {
+  background: #FF5533;
+  color: #121316;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 16px rgba(255, 85, 51, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease;
+}
+
+.biz-btn-primary:hover:not(:disabled) {
+  background: #FF6B4D;
+  box-shadow: 0 6px 22px rgba(255, 85, 51, 0.36);
+}
+
+/* Secondary Ghost Dark Button */
+.biz-btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: #E5E7EB;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.biz-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Dark Form Controls */
+.biz-input {
+  background: #121316;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #F3F4F6;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.biz-input::placeholder {
+  color: #6B7280;
+}
+
+.biz-input:focus {
+  outline: none;
+  border-color: #FF5533;
+  box-shadow: 0 0 0 2px rgba(255, 85, 51, 0.2);
+}
+
+.biz-badge-accent {
+  background: rgba(255, 85, 51, 0.12);
+  color: #FF6B4D;
+  border: 1px solid rgba(255, 85, 51, 0.22);
+  font-family: var(--font-mono);
+}
+
+.biz-press {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.biz-btn-primary:active:not(:disabled),
+.biz-btn-secondary:active:not(:disabled),
+.biz-press:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-fade {
+  animation: viewFadeIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cardStaggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-stagger {
+  animation: cardStaggerIn 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 45ms);
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-popover-enter {
+  transform-origin: top right;
+  animation: popoverIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes barScaleX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-bar-scale-x {
+  transform-origin: left center;
+  animation: barScaleX 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes barScaleY {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-bar-scale-y {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: barScaleY 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: drawLine 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ambientFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-ambient-float {
+  animation: ambientFloat 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

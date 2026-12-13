@@ -1,0 +1,31 @@
+{
+  "datasetMeta": [],
+  "modelHistory": [],
+  "recommendationStatuses": {},
+  "activityLog": [],
+  "settings": {
+    "userProfile": {
+      "name": "John Doe",
+      "email": "analyst@businessai.local",
+      "role": "Operations Analyst",
+      "initials": "JD",
+      "signedIn": true
+    },
+    "datasetPreferences": {
+      "currencyLabel": "R$ (BRL)",
+      "pageSize": 15,
+      "autoRunModelsOnImport": true
+    },
+    "notificationPreferences": {
+      "lateDeliveryThresholdPct": 8,
+      "anomalySensitivityZ": 3,
+      "enableInAppAlerts": true,
+      "enableWeeklyDigest": false
+    },
+    "modelConfiguration": {
+      "chronologicalSplitRatio": 0.8,
+      "defaultForecastHorizonDays": 30,
+      "defaultAnomalyMethod": "mad_zscore"
+    }
+  }
+}

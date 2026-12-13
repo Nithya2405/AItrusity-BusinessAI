@@ -1,71 +1,81 @@
-# BusinessAI — Predictive Intelligence Suite
+# BusinessAI — Predictive AI & Anomaly Detection System for Business Operations
 
-**Predict · Analyze · Grow**
-
-An end-to-end e-commerce analytics and predictive intelligence platform built for analyzing Olist Brazilian E-Commerce datasets, tracking KPIs, detecting operational anomalies, evaluating SLA delivery performance, and benchmarking machine learning classifiers[cite: 2, 3, 4, 5, 6, 7, 8].
+BusinessAI is an enterprise predictive analytics and operational intelligence platform built with **React 19 + TypeScript + Vite + Tailwind CSS v4** and an **Express inference backend (`server.ts`)**.
 
 ---
 
-## Screenshots & Core Modules
+## Core Capabilities
 
-### 1. Workspace Overview
-Executive summary dashboard displaying active dataset tables, order volume, delivery completion rate, item revenue, average delivery duration, sales & order trends, order status distribution, and automated key insights[cite: 8].
+1. **Data Processing Pipeline (`src/olist/csvParser.ts`, `src/olist/analytics.ts`, `src/olist/generator.ts`)**
+   - Supports importing official **Olist Brazilian E-Commerce CSV / ZIP datasets** or loading a built-in **10,500-order operational dataset** (8 relational tables across 180 chronological days) with one click.
+   - Schema validation catches duplicate headers, missing required columns, malformed rows, and invalid timestamps.
+   - Relational feature engineering computes `item_revenue`, `freight_total`, `operating_expense`, `resource_utilization_pct`, `estimated_lead_days`, `approval_to_carrier_days`, `carrier_transit_days`, and `delivery_delay_days`.
 
-![Workspace Overview](image_ff46cd.jpg)
+2. **Four ML Models (3 Comparable KPI Classifiers + Duration Regressor)**
+   - **Target KPI (Classification)**: `late_delivery` (`order_delivered_customer_date > order_estimated_delivery_date`)
+     1. Class-weighted **Logistic Regression** (L2-regularized gradient descent)
+     2. **Gradient Boosted Decision Stumps** (16 residual-weighted log-odds boosting stages)
+     3. **Bagged Decision Forest** (20 deterministic Gini trees with feature subsampling)
+   - **Target KPI (Regression)**: `delivery_days` via **Ridge Regression**
+   - **Zero Data Leakage**: Chronological train/test split strictly excludes `order_delivered_carrier_date`, `order_delivered_customer_date`, `actual_delivery_days`, `delivery_delay_days`, and `review_score`.
 
-### 2. Dataset Management
-Upload, validate, and manage Olist Brazilian E-Commerce CSV or ZIP files (`CC BY-NC-SA 4.0`) with automated header/row verification across all 9 relational tables (`orders`, `order_items`, `customers`, `products`, `sellers`, `order_payments`, etc.) or load a sample 10,500-record dataset[cite: 2].
+3. **Time-Series Forecasting (`runChronologicalForecast`)**
+   - Compares **Holt-Winters Exponential Smoothing**, **Linear Trend + Seasonal Baseline**, and **Seasonal Moving Average** with 95% confidence bands and chronological test MAE/RMSE/MAPE evaluation.
 
-![Dataset Management](Screenshot%202026-12-13%20162558.jpg)
+4. **Anomaly Detection & Causal Delay Investigation (`runAnomalyScan`, `investigateDelayUnderNormalUtilization`)**
+   - Multi-method anomaly detection (**Modified Z-Score MAD**, **Tukey IQR Fence**, **Isolation Forest**) across volume, revenue, delivery duration, and cancellations.
+   - **Advanced Challenge Module**: Detects delay surges occurring while overall resource utilization stays normal (`55–78%`), decomposes warehouse handoff lag (`approval -> carrier`) vs. carrier line-haul transit (`carrier -> customer`), and uses stratified controls to separate **Causal Drivers** from **Confounded / Spurious** correlations.
 
-### 3. Data Explorer
-Inspect joined analytics views and raw tables with multi-criteria filtering (date range, order status, product category, seller), keyword search, visual exploration, and data quality profiling[cite: 3].
+5. **Explainable AI (`explainOrderPrediction`, Exportable Reports)**
+   - Exact additive local feature attributions (linear log-odds, Tree-Path Boosting, and TreeSHAP ensemble decomposition) plus normalized global feature importance.
+   - One-click Markdown exports (`BusinessAI_Model_Comparison_Report.md`, `BusinessAI_Explainability_*.md`).
 
-![Data Explorer](Screenshot%202026-12-13%20162630.jpg)
-
-### 4. KPI Analytics
-Monitor financial and operational performance metrics—including Total Orders, Item Revenue (`R$`), Average Order Value (`AOV`), Delivery Rate, Merchandise Revenue, Freight Charges, Operating Expenses, Resource Utilization, and Product Category breakdowns[cite: 4].
-
-![KPI Analytics](Screenshot%202026-12-13%20162724.jpg)
-
-### 5. Anomaly Detection
-Detect statistically unusual daily operational behavior across order volume and revenue using Modified Z-Score (`Robust MAD`) thresholds, complete with interactive spike charts and severity-ranked anomaly logs[cite: 5].
-
-![Anomaly Detection](Screenshot%202026-12-13%20162749.jpg)
-
-### 6. Delivery Intelligence
-Evaluate historical delivery SLA performance (`actual_delivery_date - estimated_delivery_date`), track on-time vs. late delivery rates, inspect average and median delivery times, and analyze delay distributions across states and sellers with strict data-leakage prevention[cite: 6].
-
-![Delivery Intelligence](Screenshot%202026-12-13%20162809.jpg)
-
-### 7. Model Evaluation
-Compare head-to-head classifiers (**Logistic Regression**, **Gradient Boosted Stumps**, and **Bagged Decision Forest**) on chronological test splits for predicting late-delivery SLA breaches, complete with MAE, RMSE, Accuracy/Precision, Recall/F1-Score, Confusion Matrix inspection, and Markdown report exports[cite: 7].
-
-![Model Evaluation](Screenshot%202026-12-13%20162855.jpg)
+6. **Prescriptive Recommendation Engine (`generateBusinessRecommendations`)**
+   - Synthesizes high-risk ML-scored order cohorts (`>= 65%` late probability), forecast capacity shifts, causal bottleneck investigations, state/seller bottlenecks, and customer review drop-off evidence into tracked operational actions.
 
 ---
 
-## Navigation & Feature Suite
+## Prediction & Analytics REST API (`server.ts`)
 
-| Module | Description |
-| :--- | :--- |
-| **[01] Overview** | High-level KPI cards, sales/orders trends, order status ring, and automated key insights |
-| **[02] Datasets** | CSV/ZIP drag-and-drop ingestion, schema validation, and Olist table summary |
-| **[03] Data Explorer** | Interactive joined table viewer, multi-filter querying, visual explorer, and data profiler |
-| **[04] KPI Analytics** | Revenue, AOV, freight, operating expense, utilization, and category-level analytics |
-| **[05] Forecasting** | Time-series demand and revenue forecasting |
-| **[06] Anomaly Detection** | Modified Z-Score (`MAD`) outlier scanning and daily deviation inspection |
-| **[07] Delivery Intelligence** | SLA compliance tracking, late delivery rates, and regional/seller delay breakdowns |
-| **[08] Explainable AI** | Feature attribution and driver explanations for predictive outcomes |
-| **[09] Recommendations** | Actionable operational recommendations derived from model and KPI signals |
-| **[10] Model Evaluation** | Chronological train/test benchmarking, confusion matrices, and `.md` evaluation exports |
-| **[11] Settings** | Workspace and model configuration[cite: 2, 3, 4, 5, 6, 7, 8] |
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/health` | `GET` | Server readiness, dataset count, model readiness status |
+| `/api/predict` | `POST` | Live single-order inference returning risk probability, expected days, risk tier, and local feature attributions |
+| `/api/forecast` | `POST` | Chronological time-series forecast (`holt_winters`, `seasonal_linear`, `moving_average`) |
+| `/api/anomalies/investigate` | `POST` | Returns the Advanced Challenge causal delay investigation report |
+| `/api/models/sync` | `POST` | Syncs trained workspace model artifacts and daily series to the Express backend |
+| `/api/workspace` | `GET` | Loads persisted workspace metadata, model history, recommendation statuses, and settings |
+
+### Example `POST /api/predict` Request
+
+```bash
+curl -s -X POST http://localhost:3000/api/predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "orderId": "ord_probe_001",
+    "estimatedLeadDays": 14,
+    "itemRevenue": 185,
+    "freightTotal": 32,
+    "sameState": false,
+    "itemCount": 1,
+    "weightKg": 3.4,
+    "isWeekend": false,
+    "installments": 2,
+    "algorithm": "random_forest",
+    "target": "late_delivery",
+    "useBenchmarkFallback": true
+  }'
+```
 
 ---
 
-## Getting Started
+## Running Tests & Build Checks
 
-1. **Clone the repository**
-   ```bash
-   git clone [https://github.com/Nithya2405/AItrusity-BusinessAI.git](https://github.com/Nithya2405/AItrusity-BusinessAI.git)
-   cd AItrusity-BusinessAI
+```bash
+# Run pure analytical, ML, generator, and causal unit tests
+npx tsx --test src/olist/analytics.test.ts
+
+# Typecheck & bundle build
+npm run build
+npm run lint
+```

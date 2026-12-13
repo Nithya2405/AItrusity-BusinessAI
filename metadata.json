@@ -1,0 +1,6 @@
+{
+  "name": "OpsPulse Predictive Analytics",
+  "description": "Predictive AI, anomaly detection, causal root-cause analysis, and operational forecasting platform for business operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
