@@ -2,7 +2,7 @@
 
 **Predict · Analyze · Grow**
 
-An end-to-end e-commerce analytics and predictive intelligence platform built for analyzing Olist Brazilian E-Commerce datasets, tracking KPIs, detecting operational anomalies, evaluating SLA delivery performance, and benchmarking machine learning classifiers[cite: 2, 3, 4, 5, 6, 7, 8].
+An end-to-end e-commerce analytics and predictive intelligence platform built for analyzing Olist Brazilian E-Commerce datasets, tracking KPIs, detecting operational anomalies, evaluating SLA delivery performance, and benchmarking machine learning classifiers.
 
 ---
 
@@ -11,12 +11,12 @@ An end-to-end e-commerce analytics and predictive intelligence platform built fo
 ### 1. Workspace Overview
 Executive summary dashboard displaying active dataset tables, order volume, delivery completion rate, item revenue, average delivery duration, sales & order trends, order status distribution, and automated key insights[cite: 8].
 
-![Workspace Overview](v1-desktop-overview-r2.jpg)
+![Workspace Overview](public/assets/aistudio/v1-desktop-overview-r2.png)
 
 ### 2. Dataset Management
 Upload, validate, and manage Olist Brazilian E-Commerce CSV or ZIP files (`CC BY-NC-SA 4.0`) with automated header/row verification across all 9 relational tables (`orders`, `order_items`, `customers`, `products`, `sellers`, `order_payments`, etc.) or load a sample 10,500-record dataset[cite: 2].
 
-![Dataset Management](asset/datasets.jpg)
+![Dataset Management](public/assets/aistudio/datasets.png)
 
 ### 3. Data Explorer
 Inspect joined analytics views and raw tables with multi-criteria filtering (date range, order status, product category, seller), keyword search, visual exploration, and data quality profiling[cite: 3].
@@ -26,7 +26,7 @@ Inspect joined analytics views and raw tables with multi-criteria filtering (dat
 ### 4. KPI Analytics
 Monitor financial and operational performance metrics—including Total Orders, Item Revenue (`R$`), Average Order Value (`AOV`), Delivery Rate, Merchandise Revenue, Freight Charges, Operating Expenses, Resource Utilization, and Product Category breakdowns[cite: 4].
 
-![KPI Analytics](assest/KPI Analytics.jpg)
+![KPI Analytics](public/assets/aistudio/KPIAnalytics.png)
 
 ### 5. Anomaly Detection
 Detect statistically unusual daily operational behavior across order volume and revenue using Modified Z-Score (`Robust MAD`) thresholds, complete with interactive spike charts and severity-ranked anomaly logs[cite: 5].
@@ -36,12 +36,12 @@ Detect statistically unusual daily operational behavior across order volume and 
 ### 6. Delivery Intelligence
 Evaluate historical delivery SLA performance (`actual_delivery_date - estimated_delivery_date`), track on-time vs. late delivery rates, inspect average and median delivery times, and analyze delay distributions across states and sellers with strict data-leakage prevention[cite: 6].
 
-![Delivery Intelligence](assets/Delivery Intelligence.jpg)
+![Delivery Intelligence](public/assets/aistudio/Delivery Intelligence.png)
 
 ### 7. Model Evaluation
 Compare head-to-head classifiers (**Logistic Regression**, **Gradient Boosted Stumps**, and **Bagged Decision Forest**) on chronological test splits for predicting late-delivery SLA breaches, complete with MAE, RMSE, Accuracy/Precision, Recall/F1-Score, Confusion Matrix inspection, and Markdown report exports[cite: 7].
 
-![Model Evaluation](Model Evaluation.jpg)
+![Model Evaluation](public/assets/aistudio/shot_models.png)
 
 ---
 
